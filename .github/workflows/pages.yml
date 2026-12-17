@@ -23,8 +23,11 @@ jobs:
           mkdir -p _site
           base64 -d site.b64 > site.tar.xz
           tar xJf site.tar.xz -C _site
+          for p in patch.b64 patch2.b64 patch3.b64 patch4.b64; do
+            if [ -f "$p" ]; then base64 -d "$p" > p.tar.xz && tar xJf p.tar.xz -C _site && echo "applied $p"; fi
+          done
           touch _site/.nojekyll
-          ls -R _site | head -50
+          ls -lR _site | head -60
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
