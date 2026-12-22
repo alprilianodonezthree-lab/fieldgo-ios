@@ -29,6 +29,7 @@ jobs:
             if [ -f _site/update.diff ]; then patch -p1 --no-backup-if-mismatch -d _site < _site/update.diff && rm -f _site/update.diff; fi
             echo "applied $p"
           done
+          if [ -d site ]; then cp -r site/. _site/; fi
           touch _site/.nojekyll
           ls -lR _site | head -60
       - uses: actions/configure-pages@v5
